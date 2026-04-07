@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>DadaWatch</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #0f172a;
+      color: white;
+    }
+
+    header {
+      background: #e11d48;
+      padding: 15px;
+      text-align: center;
+      font-size: 24px;
+      font-weight: bold;
+    }
+
+    .search-box {
+      text-align: center;
+      margin: 20px;
+    }
+
+    input {
+      padding: 10px;
+      width: 60%;
+      border-radius: 8px;
+      border: none;
+      font-size: 16px;
+    }
+
+    .container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+      padding: 20px;
+    }
+
+    .card {
+      background: #1e293b;
+      width: 200px;
+      border-radius: 12px;
+      overflow: hidden;
+      transition: 0.3s;
+      cursor: pointer;
+    }
+
+    .card:hover {
+      transform: scale(1.05);
+    }
+
+    .card img {
+      width: 100%;
+      height: 280px;
+      object-fit: cover;
+    }
+
+    .card h3 {
+      margin: 10px;
+    }
+
+    .card p {
+      margin: 10px;
+      font-size: 14px;
+      color: #94a3b8;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>🔥 DadaWatch</header>
+
+<div class="search-box">
+  <input type="text" id="search" placeholder="Search anime...">
+</div>
+
+<div class="container" id="animeList"></div>
+
+<script>
+const animeData = [
+  {
+    title: "Naruto",
+    genre: "Action",
+    image: "https://cdn.myanimelist.net/images/anime/13/17405.jpg"
+  },
+  {
+    title: "Attack on Titan",
+    genre: "Dark Fantasy",
+    image: "https://cdn.myanimelist.net/images/anime/10/47347.jpg"
+  },
+  {
+    title: "Demon Slayer",
+    genre: "Adventure",
+    image: "https://cdn.myanimelist.net/images/anime/1286/99889.jpg"
+  },
+  {
+    title: "One Piece",
+    genre: "Adventure",
+    image: "https://cdn.myanimelist.net/images/anime/6/73245.jpg"
+  }
+];
+
+const container = document.getElementById("animeList");
+
+function displayAnime(list) {
+  container.innerHTML = "";
+  list.forEach(anime => {
+    const card = document.createElement("div");
+    card.classList.add("card");
+
+    card.innerHTML = `
+      <img src="${anime.image}">
+      <h3>${anime.title}</h3>
+      <p>${anime.genre}</p>
+    `;
+
+    container.appendChild(card);
+  });
+}
+
+displayAnime(animeData);
+
+document.getElementById("search").addEventListener("input", (e) => {
+  const value = e.target.value.toLowerCase();
+
+  const filtered = animeData.filter(anime =>
+    anime.title.toLowerCase().includes(value)
+  );
+
+  displayAnime(filtered);
+});
+</script>
+
+</body>
+</html>
